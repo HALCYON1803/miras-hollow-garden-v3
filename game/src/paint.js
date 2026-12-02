@@ -624,11 +624,14 @@ function drawPip(ctx, world, time) {
   ctx.fillText('GUARD — spots pests 2 days early', x - 44, base - 24);
 }
 
-/** The Hollow Bank, in the top bar: the stake against its 500c cap, the
- * day's pay at 4%, the interest settled so far and the interest still
- * pending — plus its two buttons, B to bank 100c and X to withdraw it all.
- * The pending figure is the price of pulling out early: withdrawing
- * forfeits it, and the ledger spells that out. */
+/** The Hollow Bank, in the top bar: the stake, the day's pay at 4% on the
+ * first 500c, the interest settled so far and the interest still pending
+ * — plus its two buttons, B to bank 100c and X to withdraw it all. The
+ * stake can read past 500c: deposits stop at 500c, but the interest the
+ * bank settles each dawn compounds into the stake, so the stake is never
+ * "out of 500" and the panel never says so. The pending figure is the
+ * price of pulling out early: withdrawing forfeits it, and the ledger
+ * spells that out. */
 function drawBankBox(ctx, world) {
   const bx = 848;
   const by = 6;
@@ -650,7 +653,7 @@ function drawBankBox(ctx, world) {
   ctx.fillStyle = '#fff6df';
   ctx.font = '12px sans-serif';
   ctx.textAlign = 'left';
-  ctx.fillText(`STAKED ${bank.staked}c/500 · +${perDay}c/day`, bx + 10, by + 36);
+  ctx.fillText(`STAKED ${bank.staked}c · +${perDay}c/day`, bx + 10, by + 36);
   ctx.font = '11px sans-serif';
   ctx.fillText(`TOTAL INT ${bank.totalInterest}c · PEND ${bank.pendingInterest}c`, bx + 10, by + 52);
   // Buttons: deposit 100c (green), withdraw all (brown).

@@ -73,13 +73,16 @@ export function fairNote(isMarketDay) {
 
 /** The bank in numbers the ledger can print: staked, a day's pay, the total
  * interest settled so far, the pending interest a withdrawal would forfeit,
- * and the plain-English line for the BANK row. */
+ * and the plain-English line for the BANK row. The 500c cap is on deposits
+ * only: interest pays 4% a day on the first 500c staked and compounds into
+ * the stake at dawn, so the stake can stand past 500c — the line says so,
+ * and the deposit cap is named on it. */
 export function bankSummary(world) {
   const bank = world.bank;
   const perDay = Math.floor(Math.min(bank.staked, 500) * 0.04);
   const line = bank.staked > 0
-    ? `HOLLOW BANK — STAKED ${bank.staked}c/500 · +${perDay}c/day at 4% · TOTAL INTEREST ${bank.totalInterest}c · PENDING ${bank.pendingInterest}c (withdraw now: lose ${bank.pendingInterest}c)`
-    : 'HOLLOW BANK — nothing staked yet. Press B to bank 100c — 4% a day, compounded at dawn, up to 500c.';
+    ? `HOLLOW BANK — STAKED ${bank.staked}c · +${perDay}c/day at 4% on first 500c · DEPOSIT CAP 500c · TOTAL INTEREST ${bank.totalInterest}c · PENDING ${bank.pendingInterest}c (withdraw now: lose ${bank.pendingInterest}c)`
+    : 'HOLLOW BANK — nothing staked yet. Press B to bank 100c — 4% a day on the first 500c, compounded at dawn; deposits stop at 500c.';
   return { staked: bank.staked, perDay, total: bank.totalInterest, pending: bank.pendingInterest, line };
 }
 
